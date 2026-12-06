@@ -22,13 +22,16 @@ const handleAdd = (add:{note: string, category:string, amount: string})=>{
   
 
   transactions.value.push({
-    id: Date.now(),
+    id: Number(transactions.value.length + 1),
     note: add.note,
     category: add.category,
     type: add.category === 'Income' ? 'income' : 'expense',
     amountCents,
   });
+
+  console.log(transactions)
 }
+
 
 </script>
 
