@@ -34,9 +34,12 @@ const handleAdd = (add:{note: string, category:string, amountCents: number})=>{
     type: add.category === 'Income' ? 'income' : 'expense',
     amountCents: add.amountCents,
   });
-
-  console.log(transactions)
 }
+
+const handleRemove = (id: number | string)=>{
+    transactions.value = transactions.value.filter((tx)=> tx.id !== id)
+}
+
 
 </script>
 
