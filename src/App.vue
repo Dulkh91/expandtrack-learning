@@ -1,38 +1,46 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import Header from './components/Header.vue';
+import { ref, onMounted } from 'vue';
 import MiniCard from './components/MiniCard.vue';
 import Card from './components/Card.vue';
 import { money, summarize } from '@/lib/helper.ts';
 import type{ DataProp } from '@/types/dataProp.ts';
 import AddTransactions from '@/components/AddTransactions.vue';
 
-const transactions = ref<DataProp[]>([
-  { id: 1, note: "Salary", category: "Income", type: "income", amountCents: 30000 },
-  { id: 2, note: "Lunch", category: "Food", type: "expense", amountCents: 450 },
-  { id: 3, note: "Bus", category: "Transport", type: "expense", amountCents: 150 },
-  { id: 4, note: "Notebook", category: "Study", type: "expense", amountCents: 300 },
-])
+const transactions = ref<DataProp[]>([])
+const loadError = ref("")
 
-const handleAdd = (add:{note: string, category:string, amount: string})=>{
-  
-  const amountCents = Math.round(Number(add.amount.trim()) * 100);
-  
-  if (!Number.isFinite(amountCents) || amountCents <= 0) return;
-  
+async function loadTransaction() {
+  const res = await fetch('/transactions.json')
+  if (!res.ok) {
+    throw new Error(`HTTP error status: ${res.status}`)
+  }
+  transactions.value = await res.json() as DataProp[]
+}
 
+onMounted(async ()=>{
+    try {
+      await loadTransaction()
+    } catch (error) {
+      loadError.value = error instanceof Error ? error.message : String(error)
+    }
+})
+
+
+const handleAdd = (add:{note: string, category:string, amountCents: number})=>{
   transactions.value.push({
-    id: Date.now(),
+    id: Number(transactions.value.length + 1),
     note: add.note,
     category: add.category,
     type: add.category === 'Income' ? 'income' : 'expense',
-    amountCents,
+    amountCents: add.amountCents,
   });
 }
 
+const handleRemove = (id: number | string)=>{
+    transactions.value = transactions.value.filter((tx)=> tx.id !== id)
+}
+
 </script>
-
-
 
 
 <template>
@@ -44,7 +52,7 @@ const handleAdd = (add:{note: string, category:string, amount: string})=>{
       <MiniCard title="Expand" :amount="money(summarize(transactions).expenseType)" type="expand"/>
     </section>
 
-    <Card :transactions="transactions"/>
+    <Card :transactions="transactions" @remove="handleRemove"/>
     <AddTransactions @add="handleAdd"/>
 
   </main>

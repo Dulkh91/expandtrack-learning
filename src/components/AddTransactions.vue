@@ -30,9 +30,10 @@
        
         message.value =""
         emit("add", {
-            note: note.value,
-            amount: amount.value,
-            category: category.value
+            note: note.value.trim(),
+            category: category.value,
+            type: "expense",
+            amountCents: amountCents,
 
         })
         
