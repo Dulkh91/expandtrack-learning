@@ -17,9 +17,15 @@
         <ListsCardItem 
             v-for="tx in transactions"  
         :transaction="tx"
-        @remove="(id)=> emit('remove', id)"
         />
 
     </ul>
 </template>
 
+
+
+<!-- <ListsCardItem 
+            v-for="tx in transactions"  
+        :transaction="tx"
+        @remove="(id)=> emit('remove', id)"
+        /> -->

@@ -3,7 +3,6 @@
   const menuItem = [
     {name: "Dashboard", url: "/"},
     {name: "Transaction", url: "/transactions"},
-    {name: "New Transactions", url: '/new-transactions'},
     {name: "login", url: '/login'}
   ]
 </script>

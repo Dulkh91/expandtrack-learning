@@ -20,8 +20,8 @@
         <p :class="{'text-amber-800': transaction.type === 'expense', 'text-blue-700': transaction.type ==='income'}">
             {{transaction.type === 'income'? "+":"-" }} {{ money(transaction.amountCents)}}
         </p>
-        <button type="button" class=" bg-amber-600 border rounded-2xl px-7 text-gray-200" 
-        @click="emit('remove',transaction.id)" >Delete</button>
+        <!-- <button type="button" class=" bg-amber-600 border rounded-2xl px-7 text-gray-200" 
+        @click="emit('remove',transaction.id)" >Delete</button> -->
     </div>
 </template>
 

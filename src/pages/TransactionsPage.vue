@@ -1,3 +1,21 @@
+
+<script setup lang="ts">
+import { useTransactionsStore } from '@/stores/transactions';
+import { storeToRefs } from 'pinia';
+import { onMounted } from 'vue';
+const store = useTransactionsStore()
+const {items: transactions} = storeToRefs(store)
+const {load ,remove} = store
+
+onMounted( async()=> await load())
+
+const handleRemove = (id: number | string)=>{
+    remove(id)
+}
+
+</script>
+
+
 <template>
   <section>
     <div class="mb-4 flex items-center justify-between gap-3">
@@ -35,25 +53,14 @@
       </div>
     </div>
 
-    <ul>
+    <ul v-for="tx in transactions" >
       <li class="mb-2 flex items-center justify-between gap-3 border-2 border-black bg-white px-4 py-3">
-        <span class="flex-1 font-semibold">Salary</span>
-        <span class="text-sm text-neutral-600">Income</span>
-        <span class="font-bold text-green-700">+$300.00</span>
-        <button class="border-2 border-black px-2 py-1 text-sm hover:bg-neutral-100" type="button">Delete</button>
+        <span class="flex-1 font-semibold">{{ tx.note }}</span>
+        <span class="text-sm text-neutral-600">{{ tx.type }}</span>
+        <span class="font-bold text-green-700">{{ tx.type ==='expense'? '-':'' }}{{tx.amountCents }}</span>
+        <button class="border-2 border-black px-2 py-1 text-sm hover:bg-neutral-100" type="button" @click="handleRemove(tx.id)">Delete</button>
       </li>
-      <li class="mb-2 flex items-center justify-between gap-3 border-2 border-black bg-white px-4 py-3">
-        <span class="flex-1 font-semibold">Lunch</span>
-        <span class="text-sm text-neutral-600">Food</span>
-        <span class="font-bold text-red-600">-$4.50</span>
-        <button class="border-2 border-black px-2 py-1 text-sm hover:bg-neutral-100" type="button">Delete</button>
-      </li>
-      <li class="mb-2 flex items-center justify-between gap-3 border-2 border-black bg-white px-4 py-3">
-        <span class="flex-1 font-semibold">Bus</span>
-        <span class="text-sm text-neutral-600">Transport</span>
-        <span class="font-bold text-red-600">-$1.50</span>
-        <button class="border-2 border-black px-2 py-1 text-sm hover:bg-neutral-100" type="button">Delete</button>
-      </li>
+
     </ul>
 
     <p class="hidden border-2 border-dashed border-black p-6 text-center text-neutral-600">
